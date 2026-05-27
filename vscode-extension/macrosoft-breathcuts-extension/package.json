@@ -1,0 +1,164 @@
+{
+  "name": "macrosoft-breathcuts-extension",
+  "displayName": "Macrosoft Breath Shortcuts Extension",
+  "description": "Integrate breath shortcuts in vscode.",
+  "version": "0.0.1",
+  "publisher": "lil-kolb",
+  "author": {
+    "name": "lil-kolb"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ark-tik/vs-code-music-visualiser#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ark-tik/vs-code-music-visualiser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ark-tik/vs-code-music-visualiser/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "audio",
+    "music",
+    "visualizer",
+    "frequency",
+    "cursor",
+    "multiline",
+    "real-time",
+    "fft",
+    "microphone",
+    "sound"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1E1E1E",
+    "theme": "dark"
+  },
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "breathcuts.stop",
+        "title": "Stop Breathcuts",
+        "category": "Breathcuts"
+      },
+      {
+        "command": "breathcuts.configure",
+        "title": "Configure Breathcuts",
+        "category": "Breathcuts"
+      },
+      {
+        "command": "breathcuts.startMicrophone",
+        "title": "Start Breathcuts (Microphone)",
+        "category": "Breathcuts"
+      }
+    ],
+    "configuration": {
+      "title": "Breathcuts Settings",
+      "properties": {
+        "breathcuts.sensitivity": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0.1,
+          "maximum": 5,
+          "description": "Global audio sensitivity multiplier - higher values make cursors more responsive to audio"
+        },
+        "breathcuts.frequencyRange": {
+          "type": "object",
+          "default": {
+            "min": 20,
+            "max": 20000
+          },
+          "description": "Frequency range for visualization"
+        },
+        "breathcuts.updateRate": {
+          "type": "number",
+          "default": 30,
+          "minimum": 30,
+          "maximum": 120,
+          "description": "Update rate in FPS"
+        },
+        "breathcuts.enableDebugLogging": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable verbose debug logging (for development/troubleshooting)"
+        },
+        "breathcuts.smoothing": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Cursor movement smoothing (0.0 = no smoothing, 1.0 = maximum smoothing)"
+        },
+        "breathcuts.inlineEditLen": {
+          "type": "number",
+          "default": 80,
+          "minimum": 10,
+          "maximum": 100,
+          "description": "Maximum number of audio bars in text document (min 10, max 100)"
+        },
+        "breathcuts.shortExhale": {
+          "type": "string",
+          "default": "workbench.action.files.save",
+          "description": "Shortcut mapping for short exhale"
+        },
+        "breathcuts.twoShortExhale": {
+          "type": "string",
+          "default": "editor.action.commentLine",
+          "description": "Shortcut mapping for two short exhales"
+        },
+        "breathcuts.longExhale": {
+          "type": "string",
+          "default": "cursorPageDown",
+          "description": "Shortcut mapping for long exhale"
+        },
+        "breathcuts.longInhale": {
+          "type": "string",
+          "default": "cursorPageUp",
+          "description": "Shortcut mapping for long inhale"
+        },
+        "breathcuts.shortInhale": {
+          "type": "string",
+          "default": "editor.toggleFold",
+          "description": "Shortcut mapping for short inhale"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "install:all": "npm install && cd webview-ui && npm install",
+    "start:webview": "cd webview-ui && npm run start",
+    "build:webview": "cd webview-ui && npm run build",
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^7.1.3",
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^4.14.1",
+    "@typescript-eslint/parser": "^4.14.1",
+    "eslint": "^7.19.0",
+    "glob": "^7.1.6",
+    "prettier": "^2.2.1",
+    "typescript": "^4.9.5",
+    "vscode-test": "^1.5.0"
+  },
+  "dependencies": {
+    "@babel/code-frame": "^7.29.0",
+    "@picovoice/picovoice-node": "^3.0.3",
+    "@picovoice/pvrecorder-node": "^1.2.8",
+    "fft.js": "^1.0.1",
+    "node-wav": "^0.0.2"
+  }
+}

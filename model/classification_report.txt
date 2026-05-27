@@ -1,0 +1,11 @@
+                   precision    recall  f1-score   support
+
+     short_inhale       0.90      0.95      0.92        37
+      long_inhale       0.97      0.94      0.96        36
+     short_exhale       0.95      0.95      0.95        37
+      long_exhale       1.00      0.95      0.97        37
+two_short_exhales       0.97      1.00      0.99        35
+
+         accuracy                           0.96       182
+        macro avg       0.96      0.96      0.96       182
+     weighted avg       0.96      0.96      0.96       182

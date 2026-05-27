@@ -1,0 +1,7 @@
+{
+    "audioVisualizer.shortExhale": "workbench.action.files.save",
+    "audioVisualizer.twoShortExhales": "editor.action.commentLine",
+    "audioVisualizer.longExhale": "cursorPageDown",
+    "audioVisualizer.longInhale": "cursorPageUp",
+    "audioVisualizer.shortInhale": "editor.toggleFold"
+  }
